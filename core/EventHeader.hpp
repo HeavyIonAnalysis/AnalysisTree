@@ -1,11 +1,10 @@
-/* Copyright (C) 2019-2021 GSI, Universität Tübingen, MEPhI
+/* Copyright (C) 2019-2026 GSI, Universität Tübingen, MEPhI
    SPDX-License-Identifier: GPL-3.0-only
-   Authors: Viktor Klochkov, Eugeny Kashirin, Ilya Selyuzhenkov */
+   Authors: Viktor Klochkov, Eugeny Kashirin, Ilya Selyuzhenkov, Frederic Linz */
 #ifndef ANALYSISTREE_BASEEVENTHEADER_H
 #define ANALYSISTREE_BASEEVENTHEADER_H
 
 #include "Container.hpp"
-#include <array>
 #include <stdexcept>
 
 class TVector3;
@@ -88,7 +87,10 @@ class EventHeader : public Container {
   void Print() const noexcept override;
 
  protected:
-  std::array<Floating_t, 3> vtx_pos_{{UndefValueFloat, UndefValueFloat, UndefValueFloat}};
+  // Plain C array on purpose: ROOT versions differ in how they describe std::array members
+  // (C array vs. class), which changes the class checksum and breaks reading of older files;
+  // C array is streamed identically by all ROOT versions
+  Floating_t vtx_pos_[3]{UndefValueFloat, UndefValueFloat, UndefValueFloat};
 
   ClassDefOverride(EventHeader, 2)
 };

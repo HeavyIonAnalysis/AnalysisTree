@@ -1,9 +1,12 @@
-/* Copyright (C) 2019-2021 GSI, Universität Tübingen, MEPhI
+/* Copyright (C) 2019-2026 GSI, Universität Tübingen, MEPhI
    SPDX-License-Identifier: GPL-3.0-only
-   Authors: Viktor Klochkov, Eugeny Kashirin, Ilya Selyuzhenkov */
+   Authors: Viktor Klochkov, Eugeny Kashirin, Ilya Selyuzhenkov, Frederic Linz */
 #include "EventHeader.hpp"
 
 #include <TVector3.h>
+
+#include <algorithm>
+#include <iterator>
 
 namespace AnalysisTree {
 
@@ -19,7 +22,7 @@ void EventHeader::SetVertexPosition3(const TVector3& pos) {
 
 void EventHeader::Reset() {
   Container::Reset();
-  vtx_pos_.fill(UndefValueFloat);
+  std::fill(std::begin(vtx_pos_), std::end(vtx_pos_), UndefValueFloat);
 }
 
 const EventHeader& EventHeader::GetChannel(size_t i) const {
@@ -37,7 +40,7 @@ EventHeader& EventHeader::Channel(size_t i) {
 }
 
 void EventHeader::Print() const noexcept {
-  std::cout << vtx_pos_[Exyz::kX] << " " << vtx_pos_[Exyz::kX] << " " << vtx_pos_[Exyz::kX] << std::endl;
+  std::cout << vtx_pos_[Exyz::kX] << " " << vtx_pos_[Exyz::kY] << " " << vtx_pos_[Exyz::kZ] << std::endl;
   Container::Print();
 }
 
